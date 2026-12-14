@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="用一条视频调研流程串起搜索视频、主页视频、单视频详情、评论和红人采集，附 API Key 教程、软件截图和真实导出样例。">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://mashukui.github.io/blog/posts/youtube-aggregate.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="马哥数据采集">
+  <meta property="og:title" content="YouTube 聚合采集软件怎么用？从视频搜索到 CSV 和 Excel 导出">
+  <meta property="og:description" content="用一条视频调研流程串起搜索视频、主页视频、单视频详情、评论和红人采集，附 API Key 教程、软件截图和真实导出样例。">
+  <meta property="og:url" content="https://mashukui.github.io/blog/posts/youtube-aggregate.html">
+  <meta property="og:image" content="https://mashukui.github.io/youtube_one_spider/images/search-ui.jpg">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="1206">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>YouTube 聚合采集软件怎么用？从视频搜索到 CSV 和 Excel 导出 - 马哥数据采集</title>
+  <style>
+:root{--bg:#f5f6f8;--paper:#fff;--ink:#18191d;--muted:#646a75;--line:#dfe2e8;--accent:#c92f52}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}.header{background:#ffffffeb;border-bottom:1px solid var(--line)}.nav{max-width:900px;margin:auto;padding:16px 22px;display:flex;justify-content:space-between;align-items:center}.nav a{color:inherit;text-decoration:none;font-weight:750}.links{display:flex;gap:18px;color:var(--muted);font-size:14px}.article{max-width:820px;margin:42px auto 72px;padding:46px 56px;background:var(--paper);border:1px solid var(--line);border-radius:18px}.eyebrow{color:var(--accent);font-weight:800;font-size:13px}.article h1{font-size:clamp(30px,5vw,44px);line-height:1.25;margin:14px 0}.date{color:var(--muted);font-size:13px}.lead{font-size:18px;color:var(--muted);padding:16px 0;border-bottom:1px solid var(--line)}h2{font-size:24px;margin:32px 0 10px}h3{font-size:19px;margin:22px 0 8px}p{margin:12px 0}li{margin:7px 0}a{color:var(--accent)}.note{background:#fbf1f4;border-left:4px solid var(--accent);padding:14px 18px;margin:22px 0;border-radius:0 10px 10px 0}.cta{margin-top:36px;padding:22px;border:1px solid var(--line);border-radius:14px;background:#fafafb}.cta a,.back{font-weight:800;text-decoration:none}.back{display:inline-block;margin-top:24px}.footer{text-align:center;color:var(--muted);font-size:13px;padding:22px;border-top:1px solid var(--line)}@media(max-width:600px){.article{margin:18px 12px 40px;padding:26px 20px}.nav{padding:14px 16px}.article h1{font-size:31px}}
+.language-switch{display:inline-flex;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--paper);flex:0 0 auto}.language-switch button{min-width:38px;min-height:30px;padding:4px 8px;border:0;border-radius:8px;background:transparent;color:var(--muted);font:inherit;font-size:12px;font-weight:750;cursor:pointer}.language-switch button[aria-pressed="true"]{background:var(--ink);color:white}.lang-en{display:none}html[lang="en"] .lang-zh{display:none}html[lang="en"] .lang-en{display:block}.links{align-items:center;flex-wrap:wrap}.language-switch{margin-left:2px}@media(max-width:520px){.nav{gap:12px}.links{gap:10px;font-size:12px}.language-switch button{min-width:34px}}
+.article figure { margin: 22px 0; }
+.article figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; }
+.article figcaption { margin-top: 8px; color: var(--muted); font-size: 13px; }
+.article table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 14px; line-height: 1.55; }
+.article th, .article td { padding: 8px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+.article thead th { background: var(--bg); }
+.article th:last-child, .article td:last-child { white-space: nowrap; }
+.cta-links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.related { margin-top: 26px; padding-top: 12px; border-top: 1px solid var(--line); }
+.related h2 { margin: 0; font-size: 20px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (max-width: 600px) {
+  .article table { font-size: 13px; }
+  .article th, .article td { padding: 6px; }
+  .nav > a { flex-shrink: 0; }
+  .nav .links { justify-content: flex-end; }
+}
+</style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "YouTube 聚合采集软件怎么用？从视频搜索到 CSV 和 Excel 导出",
+  "description": "用一条视频调研流程串起搜索视频、主页视频、单视频详情、评论和红人采集，附 API Key 教程、软件截图和真实导出样例。",
+  "inLanguage": [
+    "zh-CN",
+    "en"
+  ],
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://mashukui.github.io/blog/posts/youtube-aggregate.html"
+  },
+  "url": "https://mashukui.github.io/blog/posts/youtube-aggregate.html",
+  "image": "https://mashukui.github.io/youtube_one_spider/images/search-ui.jpg",
+  "datePublished": "2026-12-14",
+  "dateModified": "2026-12-14",
+  "author": {
+    "@type": "Person",
+    "name": "马哥python说"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "马哥数据采集",
+    "url": "https://mashukui.github.io/"
+  }
+}
+  </script>
+</head>
+<body>
+<header class="header"><nav class="nav"><a href="/">马哥数据采集</a><div class="links"><a href="/blog/" data-zh="博客首页" data-en="Blog">博客首页</a><a href="/" data-zh="产品目录" data-en="Home">产品目录</a><div class="language-switch" aria-label="语言切换 / Language"><button type="button" data-language="zh-CN" aria-pressed="true">中文</button><button type="button" data-language="en" aria-pressed="false">EN</button></div></div></nav></header>
+<main class="article">
+  <article class="lang-zh" lang="zh-CN">
+    <div class="eyebrow">YouTube 产品教程</div>
+    <h1>YouTube 聚合采集软件怎么用？从视频搜索到 CSV 和 Excel 导出</h1>
+    <div class="date"><time datetime="2026-12-14">2026-12-14</time> · 马哥数据采集</div>
+    <p class="lead">用一条视频调研流程串起搜索视频、主页视频、单视频详情、评论和红人采集，附 API Key 教程、软件截图和真实导出样例。</p>
+<h2>五个功能怎么选</h2>
+<p>做选题调研时，通常先按关键词找一批视频，再挑代表视频看详情和评论。如果想追踪某个频道的更新，直接用主页链接会更方便。YouTube 聚合采集软件把这些任务放在同一个桌面客户端里，每个功能单独执行和导出。</p>
+<table>
+  <thead><tr><th scope="col">功能</th><th scope="col">输入与用途</th><th scope="col">导出</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">搜索视频</th><td>输入关键词，按日期和排序方式找视频，查看播放、点赞、评论数和频道信息。</td><td>CSV</td></tr>
+    <tr><th scope="row">主页视频</th><td>输入频道主页链接，按日期或条数采集该频道上传的视频及频道统计。</td><td>CSV</td></tr>
+    <tr><th scope="row">单视频</th><td>批量输入视频链接，导出标题、时长、发布时间和互动数据。</td><td>CSV</td></tr>
+    <tr><th scope="row">采集评论</th><td>输入视频链接，设置采集条数、排序方式和是否包含二级评论。</td><td>XLSX</td></tr>
+    <tr><th scope="row">采集红人</th><td>按关键词、国家或地区和粉丝数筛选频道，整理候选创作者。</td><td>CSV</td></tr>
+  </tbody>
+</table>
+<h2>第一次使用需要准备什么</h2>
+<p>下载对应的 Windows 或 macOS 客户端，启动后登录已开通的账号。打包版无需另装 Python，本机需要能访问 YouTube。</p>
+<p>搜索视频、主页视频、单视频和采集红人需要 YouTube Data API v3 Key。申请后，在软件里打开【配置Key】并填入。采集评论无需配置 API Key。同一 Google Cloud 项目下的多个 Key 共享项目配额。</p>
+<p><a href="https://mp.weixin.qq.com/s/cFQ8GM3EK5B448qLWytsBw" target="_blank" rel="noopener noreferrer">查看 YouTube Data API v3 Key 申请教程</a></p>
+<figure>
+  <a href="/youtube_one_spider/images/search-ui.jpg" target="_blank" rel="noopener noreferrer"><img src="/youtube_one_spider/images/search-ui.jpg" width="1600" height="1206" loading="lazy" decoding="async" alt="YouTube 聚合采集软件的搜索视频界面，包含关键词、日期、排序和运行日志"></a>
+  <figcaption>搜索视频页面可以设置关键词、日期、结果条数和排序方式。</figcaption>
+</figure>
+<h2>用一轮小样本跑通流程</h2>
+<ol>
+  <li><strong>先找候选视频。</strong> 以「露营装备」选题为例，在【搜索视频】中输入 <code>camping gear</code>，将起止日期设为最近一个月，先取 20 条。点击【开始执行】，在日志区查看进度。</li>
+  <li><strong>补齐重点视频和频道。</strong> 从结果里挑几条与选题相关的视频，复制链接到【单视频】。想看这些频道最近发布了什么，再把频道主页链接填入【主页视频】。</li>
+  <li><strong>抽样看评论。</strong> 选一两条代表视频，在【采集评论】中限制条数。需要保留讨论上下文时，选择包含二级评论，导出后用父评论 ID 找回对应的一级评论。</li>
+  <li><strong>按需整理创作者。</strong> 如果还要比较同类频道，用【采集红人】按目标地区和粉丝量筛一批候选，打开频道主页核对近期内容。</li>
+</ol>
+<p>搜索视频、主页视频和单视频支持可选 MP4 下载。只需要表格时，关闭下载选项即可。</p>
+<h2>导出后怎么整理</h2>
+<p>采集结束后，在软件所在目录查看 CSV 或 XLSX。整理时保留视频 ID、频道 ID 和采集日期，方便跨表查找，也能区分同一视频在不同日期的播放和互动数据。对外分享评论时，按任务需要处理作者等个人信息。</p>
+<p>五种导出样例均来自实际采集，经脱敏后公开。可以先下载一份，查看字段和格式是否适合你的表格。</p>
+<p><a href="/youtube_one_spider/#output" target="_blank" rel="noopener noreferrer">查看并下载五份导出样例</a></p>
+<div class="cta">
+  <strong>YouTube 聚合采集软件</strong>
+  <p>产品主页有五个功能的界面截图、授权说明和软件获取入口。</p>
+  <div class="cta-links">
+    <a href="/youtube_one_spider/?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=youtube-aggregate" data-track="youtube_one_spider" target="_blank" rel="noopener noreferrer">查看产品主页</a>
+    <a href="https://www.bilibili.com/video/BV1oUC1zEEsu/" target="_blank" rel="noopener noreferrer">观看 B 站完整演示</a>
+  </div>
+</div>
+<section class="related" aria-label="相关阅读">
+  <h2>相关阅读</h2>
+  <ul>
+    <li><a href="/blog/posts/youtube-channel.html">如何构建 YouTube 频道观察表</a></li>
+    <li><a href="/blog/posts/youtube-comments.html">YouTube 评论数据怎么采集和整理？</a></li>
+    <li><a href="/blog/posts/youtube-influencers.html">YouTube 红人怎么筛选？</a></li>
+  </ul>
+</section>
+    <a class="back" href="/blog/">← 返回技术博客</a>
+  </article>
+  <article class="lang-en" lang="en">
+    <div class="eyebrow">YouTube Product Guide</div>
+    <h1 class="post-title-en">YouTube One Spider Guide for Video Research and Data Export</h1>
+    <div class="date"><time datetime="2026-12-14">2026-12-14</time> · Mage Data Tools</div>
+    <p class="lead">Collect YouTube search results, channel uploads, video details, comments, and creator data. Includes API key setup and sample CSV and Excel exports.</p>
+<h2>Choose the Tab for Your Task</h2>
+<p>For topic research, start with a keyword search and review details and comments for a few representative videos. If you already know the channel you want to track, start with its channel URL. YouTube One Spider runs and exports each task from its own tab.</p>
+<table>
+  <thead><tr><th scope="col">Tab</th><th scope="col">Input and Use</th><th scope="col">Export</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Video Search</th><td>Find videos by keyword, date, and sort order. Review views, likes, comments, and channel details.</td><td>CSV</td></tr>
+    <tr><th scope="row">Channel Videos</th><td>Paste channel URLs and collect uploads by date or count, along with channel statistics.</td><td>CSV</td></tr>
+    <tr><th scope="row">Video Details</th><td>Paste video URLs to collect titles, duration, publication dates, and engagement counts.</td><td>CSV</td></tr>
+    <tr><th scope="row">Comments</th><td>Paste video URLs and choose the result limit, sort order, and whether to include replies.</td><td>XLSX</td></tr>
+    <tr><th scope="row">Creator Discovery</th><td>Filter channels by keyword, country or region, and subscriber count.</td><td>CSV</td></tr>
+  </tbody>
+</table>
+<h2>Before You Start</h2>
+<p>Download the Windows or macOS client and sign in with an active account. The packaged app includes its Python runtime and requires access to YouTube.</p>
+<p>Video Search, Channel Videos, Video Details, and Creator Discovery require a YouTube Data API v3 key. Add it under Configure Key. The Comments tab requires no API key. Keys in the same Google Cloud project share its quota.</p>
+<p><a href="https://mp.weixin.qq.com/s/cFQ8GM3EK5B448qLWytsBw" target="_blank" rel="noopener noreferrer">Read the API key setup guide (Chinese)</a></p>
+<figure>
+  <a href="/youtube_one_spider/images/search-ui.jpg" target="_blank" rel="noopener noreferrer"><img src="/youtube_one_spider/images/search-ui.jpg" width="1600" height="1206" loading="lazy" decoding="async" alt="YouTube One Spider video search showing keyword, date, sort settings, and run log"></a>
+  <figcaption>Video Search lets you select a keyword, date range, result limit, and sort order.</figcaption>
+</figure>
+<h2>Run a Small Batch First</h2>
+<ol>
+  <li><strong>Find candidate videos.</strong> For a study of camping gear, search for <code>camping gear</code>, select the past month, and start with 20 results. Select Start and follow progress in the run log.</li>
+  <li><strong>Collect details and channel uploads.</strong> Paste the URLs for a few relevant results into Video Details. To see what their channels recently published, enter the channel URLs in Channel Videos.</li>
+  <li><strong>Sample the comments.</strong> Set a result limit for one or two videos. Include replies when you need the discussion context, then use the parent comment ID to locate the original comment.</li>
+  <li><strong>Build a shortlist of creators.</strong> If you also need to compare similar channels, use Creator Discovery to filter by region and subscriber count, then review recent uploads on the channel pages.</li>
+</ol>
+<p>Video Search, Channel Videos, and Video Details can also download MP4s. Leave downloads off when you only need the exports.</p>
+<h2>Organize the Exports</h2>
+<p>Open the CSV or XLSX files in the application folder. Keep the video ID, channel ID, and collection date so you can match tables and compare engagement counts across dates. Handle personal information as appropriate before sharing comments.</p>
+<p>Five samples are available from actual, redacted exports. Open one to check the columns and format against your own spreadsheet.</p>
+<p><a href="/youtube_one_spider/en/#output" target="_blank" rel="noopener noreferrer">View and download all five sample exports</a></p>
+<div class="cta">
+  <strong>YouTube One Spider</strong>
+  <p>See screenshots for each feature, review licensing, and get the desktop client.</p>
+  <div class="cta-links">
+    <a href="/youtube_one_spider/en/?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=youtube-aggregate" data-track="youtube_one_spider" target="_blank" rel="noopener noreferrer">Visit the product page</a>
+    <a href="https://www.bilibili.com/video/BV1oUC1zEEsu/" target="_blank" rel="noopener noreferrer">Watch the full demo on Bilibili</a>
+  </div>
+</div>
+<section class="related" aria-label="Related reading">
+  <h2>Related Reading</h2>
+  <ul>
+    <li><a href="/blog/posts/youtube-channel.html">Build a YouTube Channel Tracking Sheet</a></li>
+    <li><a href="/blog/posts/youtube-comments.html">Collect and Organize YouTube Comments</a></li>
+    <li><a href="/blog/posts/youtube-influencers.html">Screen YouTube Creators by Market and Topic</a></li>
+  </ul>
+</section>
+    <a class="back" href="/blog/">← Back to the Technical Blog</a>
+  </article>
+</main>
+<footer class="footer">© 2026 马哥数据采集 · <a href="https://github.com/mashukui">GitHub</a></footer>
+<script>
+(function(){
+  var buttons=document.querySelectorAll('[data-language]');
+  var titleZh=document.querySelector('.lang-zh h1');
+  var titleEn=document.querySelector('.lang-en .post-title-en');
+  var desc=document.querySelector('meta[name="description"]');
+  var ogTitle=document.querySelector('meta[property="og:title"]');
+  var ogDesc=document.querySelector('meta[property="og:description"]');
+  var navLinks=document.querySelectorAll('.links a[data-zh]');
+  var originalTitle=titleZh?titleZh.textContent+' - 马哥数据采集':document.title;
+  var originalDesc=desc?desc.getAttribute('content'):'';
+  var originalOgDesc=ogDesc?ogDesc.getAttribute('content'):originalDesc;
+  function setLanguage(value){
+    var lang=value==='en'?'en':'zh-CN';
+    document.documentElement.lang=lang;
+    buttons.forEach(function(button){button.setAttribute('aria-pressed',String(button.getAttribute('data-language')===lang));});
+    navLinks.forEach(function(link){link.textContent=lang==='en'?link.getAttribute('data-en'):link.getAttribute('data-zh');});
+    if(lang==='en'){
+      document.title=(titleEn?titleEn.textContent:'Article')+' - Mage Data Tools';
+      if(desc)desc.setAttribute('content',"Collect YouTube search results, channel uploads, video details, comments, and creator data. Includes API key setup and sample CSV and Excel exports.");
+      if(ogTitle)ogTitle.setAttribute('content',titleEn?titleEn.textContent:'');
+      if(ogDesc)ogDesc.setAttribute('content',desc?desc.getAttribute('content'):'');
+    }else{
+      document.title=originalTitle;
+      if(desc)desc.setAttribute('content',originalDesc);
+      if(ogTitle)ogTitle.setAttribute('content',titleZh?titleZh.textContent:'');
+      if(ogDesc)ogDesc.setAttribute('content',originalOgDesc);
+    }
+    try{localStorage.setItem('mashukui-home-language',lang);}catch(error){}
+  }
+  buttons.forEach(function(button){button.addEventListener('click',function(){setLanguage(button.getAttribute('data-language'));});});
+  var saved='zh-CN';try{saved=localStorage.getItem('mashukui-home-language')||'zh-CN';}catch(error){}
+  setLanguage(saved);
+})();
+</script>
+<script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?243b5a814dfe16a3873817e8afb93de6";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
+<script>
+(function(){
+  document.querySelectorAll('.cta a[data-track]').forEach(function(a){
+    a.addEventListener('click',function(){
+      if(window._hmt){_hmt.push(['_trackEvent','blog_cta',a.getAttribute('data-track'),location.pathname]);}
+    });
+  });
+})();
+</script>
+</body>
+</html>
